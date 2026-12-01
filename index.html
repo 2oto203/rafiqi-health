@@ -2,9 +2,11 @@
 
 
 <html dir="rtl" lang="ar"><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-RPuAwP7bW1dHjPMETImB6eHee7XKa7YP4J+vE6Q/Llc=' 'sha256-cF5W1GhppAyklmj5yt4O2dY1oU3VAuWYtmkauKqFM+c=' 'sha256-BcRrMFyNH/LH/AdHqJt+z6fGO1GxC15VQnTdEqwASmo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; font-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"/>
+<script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.replace(window.location.href)}catch(e){}}</script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#0d756b" name="theme-color"/>
-<meta name="rafiqi-version" content="v25"/>
+<meta name="rafiqi-version" content="v25.2"/>
 <meta content="نموذج أولي للجوال لإدارة التاريخ الطبي والوثائق الصحية وبطاقة الطوارئ" name="description"/>
 <meta content="noindex, nofollow" name="robots"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
@@ -128,7 +130,7 @@
 <article class="card panel"><h2 style="margin:0 0 8px">الخصوصية والتخزين</h2><p style="font-size:.8rem;color:var(--muted);margin:0">الموقع خاص بحسابك. مرفقات الأشعة والتقارير تُشفّر محليًا قبل حفظها في متصفح الجهاز، ولا تُرفع إلى خادم. سجلات الأدوية والحالات واللقاحات التي تضيفها تُحفظ محليًا دون تشفير الخزنة. بيانات الملف الأساسية جزء من الموقع الخاص وليست داخل الخزنة المشفرة. لا توجد مزامنة أو ربط بمستشفى؛ هذا نموذج أولي وليس سجلًا طبيًا معتمدًا.</p><div class="setting-row"><span>الوصول إلى الموقع</span><span class="status">خاص بحساب المالك</span></div><div class="setting-row"><span>المشاركة العامة</span><span class="status warn">غير مفعّلة</span></div></article>
 </div>
 </div>
-<p class="vault-note" style="text-align:center;opacity:.7">رفيقي الصحي — الإصدار v25</p></section>
+<p class="vault-note" style="text-align:center;opacity:.7">رفيقي الصحي — الإصدار v25.2</p></section>
 </main>
 </div>
 </div>
@@ -176,7 +178,7 @@
 <div class="modal-backdrop" id="rowEditBackdrop"><section aria-labelledby="rowEditTitle" aria-modal="true" class="modal" role="dialog"><h2 id="rowEditTitle">تعديل السجل</h2><form id="rowEditForm"><div class="field"><label for="rowEditName">اسم الدواء أو الحالة</label><input id="rowEditName" maxlength="300" required=""/></div><div class="field"><label for="rowEditDetail">الجرعة ومواعيد الاستخدام أو تفاصيل الحالة</label><textarea id="rowEditDetail" maxlength="500" rows="4"></textarea></div><p dir="rtl" id="rowEditDate"></p><p id="rowEditStatus" role="status"></p><div class="vault-actions"><button class="primary" id="rowEditSave" type="submit">حفظ التعديل مشفرًا</button><button class="secondary" id="rowEditCancel" type="button">إلغاء</button></div></form></section></div>
 <div class="modal-backdrop" id="fileMetaBackdrop"><section aria-labelledby="fileMetaTitle" aria-modal="true" class="modal" role="dialog"><h2 id="fileMetaTitle">تنظيم المرفق</h2><p id="fileMetaName" style="overflow-wrap:anywhere"></p><form id="fileMetaForm"><div class="field"><label for="fileMetaKind">نوع المستند</label><select id="fileMetaKind"><option value="report">تقرير طبي</option><option value="lab">تحليل مختبر</option><option value="imaging">أشعة وتصوير</option><option value="prescription">وصفة طبية</option><option value="other">أخرى / غير مصنف</option></select></div><div class="field"><label for="fileMetaDate">تاريخ المستند (ميلادي، اختياري)</label><input id="fileMetaDate" type="date"/></div><div class="field"><label for="fileMetaProvider">المستشفى أو الجهة الطبية</label><input id="fileMetaProvider" maxlength="200"/></div><div class="field"><label for="fileMetaCondition">الحالة أو العملية المرتبطة</label><select id="fileMetaCondition"></select><small>راجع الارتباط إذا غيّرت اسم الحالة أو حذفتها.</small></div><p id="fileMetaStatus" role="status"></p><div class="vault-actions"><button class="primary" id="fileMetaSave" type="submit">حفظ التصنيف مشفرًا</button><button class="secondary" id="fileMetaCancel" type="button">إلغاء</button></div></form></section></div>
 <div class="modal-backdrop" id="recoveryBackdrop"><section aria-labelledby="recoveryTitle" aria-modal="true" class="modal" role="dialog"><h2 id="recoveryTitle">مفتاح استرداد الخزنة</h2><p>يتيح المفتاح فتح سجلك ومرفقاتك عند نسيان العبارة. احفظه في مدير كلمات مرور أو مكان آمن خارج التطبيق. من يملكه مع بيانات الخزنة يستطيع فتحها. لا يغيّر عبارة المرور.</p><form id="recoveryForm"><div class="field"><label for="recoveryMethod">تأكيد هويتك باستخدام</label><select id="recoveryMethod"><option value="password">عبارة المرور الحالية</option><option value="recovery">مفتاح الاسترداد الحالي</option></select></div><div class="field"><label for="recoveryCredential">العبارة أو المفتاح الحالي</label><input autocomplete="off" id="recoveryCredential" maxlength="120" type="password"/></div><button class="primary" id="recoveryGenerate" type="button">إنشاء مفتاح جديد</button><div hidden="" id="recoveryGenerated"><p>احفظ المفتاح الآن؛ لن يُعرض بعد إغلاق النافذة. إذا كان لديك مفتاح سابق، فسيُستبدل بعد التأكيد فقط.</p><div class="field"><label for="recoverySecret">مفتاحك الجديد</label><textarea autocomplete="off" dir="ltr" id="recoverySecret" readonly="" spellcheck="false" style="font-family:monospace;word-break:break-all"></textarea></div><div class="field"><label for="recoveryConfirm">أعد إدخال المفتاح من نسختك المحفوظة لتفعيله</label><input autocomplete="off" dir="ltr" id="recoveryConfirm" maxlength="100" spellcheck="false" type="password"/></div><button class="primary" id="recoveryActivate" type="submit">حفظ وتفعيل المفتاح</button></div><p id="recoveryMessage" role="status"></p><button class="secondary" id="recoveryCancel" type="button">إغلاق</button></form></section></div>
-<script src="./js/qr-encoder.js"></script>
+<script src="./qr-encoder.js"></script>
 <div class="modal-backdrop" id="passkeyBackdrop">
 <section aria-labelledby="passkeyTitle" aria-modal="true" class="modal" role="dialog">
 <div class="modal-head"><h2 id="passkeyTitle">تفعيل مفتاح المرور</h2></div>
@@ -192,7 +194,7 @@
 </div>
 </section>
 </div>
-<script src="./js/recovery-crypto.js"></script>
+<script src="./recovery-crypto.js"></script>
 <script>
     const titles={home:'نظرة عامة',history:'الحالات والعمليات',meds:'الأدوية',files:'الأشعة والملفات',vaccines:'التحصينات',more:'البيانات وبطاقة الطوارئ'};
     const navButtons=[...document.querySelectorAll('[data-page]')];
@@ -524,6 +526,6 @@
     let deferredPrompt;const installBtn=document.getElementById('installBtn');const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const isStandalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(isIOS&&!isStandalone)installBtn.style.display='inline-block';window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display='inline-block'});installBtn.addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display='none';return}if(isIOS){notify('افتح الرابط في Safari، ثم اضغط مشاركة واختر «إضافة إلى الشاشة الرئيسية».');return}notify('من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية».')});
     if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   </script>
-<script src="./js/vault-passkey.js"></script>
-<script src="./js/recovery-ui.js"></script>
-</body></html>
+<script src="./vault-passkey.js"></script>
+<script src="./recovery-ui.js"></script>
+<script>window.addEventListener("load",function(){if(typeof unlockVaultCredential!=="function"||!window.LocalQR){var d=document.createElement("div");d.setAttribute("role","alert");d.style.cssText="position:fixed;inset:0 0 auto 0;z-index:99999;background:#b42318;color:#fff;padding:14px;font:15px system-ui;text-align:center";d.textContent="ملفات التطبيق ناقصة: تأكد من رفع جميع ملفات .js بجانب index.html ثم أعد فتح الصفحة.";document.body.appendChild(d)}});</script></body></html>

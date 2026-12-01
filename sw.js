@@ -1,15 +1,15 @@
-/* Rafiqi Health v25 — service worker (rebuilt; original v24 sw.js was not recoverable).
+/* Rafiqi Health v25.2 — service worker (rebuilt; original v24 sw.js was not recoverable).
  * Caches only the app shell. Never reads, writes or clears localStorage/IndexedDB,
  * so the encrypted vault is untouched by install, update or cache cleanup. */
-const CACHE = 'rafiqi-shell-v25';
+const CACHE = 'rafiqi-shell-v25.2';
 const SHELL = [
   './',
   './index.html',
   './emergency.html',
-  './js/qr-encoder.js',
-  './js/recovery-crypto.js',
-  './js/recovery-ui.js',
-  './js/vault-passkey.js',
+  './qr-encoder.js',
+  './recovery-crypto.js',
+  './recovery-ui.js',
+  './vault-passkey.js',
   './manifest.webmanifest',
   './icon.svg',
   './icon-192.png',
